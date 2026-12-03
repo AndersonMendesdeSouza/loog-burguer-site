@@ -90,6 +90,7 @@
 }
 
 .dialog h2 {
+  padding: 0 12px;
   margin: 0;
   font-size: 21px;
   font-weight: 700;
@@ -106,6 +107,39 @@
 .dialog strong {
   color: var(--text-primary);
   font-weight: 600;
+}
+
+.steps {
+  margin: 0 0 18px;
+  padding-left: 22px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.steps li {
+  padding: 12px 0 12px 4px;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--border-color);
+}
+
+.steps li::marker {
+  color: var(--highlight);
+  font-weight: 700;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.step svg {
+  flex-shrink: 0;
+  color: #ffab65;
 }
 
 .safariHint {
@@ -127,6 +161,10 @@
   color: var(--highlight);
 }
 
+.shareArrow {
+  display: none;
+}
+
 .confirmButton {
   width: 100%;
   margin-top: 20px;
@@ -135,6 +173,11 @@
 @media (max-width: 560px) {
   .installButton {
     width: 100%;
+  }
+
+  .shareArrow {
+    display: block;
+    align-self: flex-end;
   }
 }
 

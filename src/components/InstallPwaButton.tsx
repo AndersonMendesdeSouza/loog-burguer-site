@@ -1,6 +1,16 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Download, Share, Smartphone, X } from "lucide-react";
+import {
+  ArrowDown,
+  Check,
+  Download,
+  Ellipsis,
+  ExternalLink,
+  Share,
+  Smartphone,
+  SquarePlus,
+  X,
+} from "lucide-react";
 import { toast } from "react-toastify";
 import styles from "./InstallPwaButton.module.css";
 
@@ -33,6 +43,20 @@ export default function InstallPwaButton() {
       /iPad|iPhone|iPod/.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
   );
+  const [isInAppBrowser] = useState(() => {
+    const userAgent = navigator.userAgent;
+    const knownInAppBrowser =
+      /Instagram|FBAN|FBAV|FBIOS|FB_IAB|Messenger|Line\/|MicroMessenger|TikTok|Bytedance|Snapchat|Pinterest|LinkedInApp/i.test(
+        userAgent,
+      );
+    // Alguns navegadores internos do iOS omitem o identificador do Safari.
+    const embeddedWebKit =
+      /AppleWebKit/i.test(userAgent) &&
+      !/Safari\//i.test(userAgent) &&
+      !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|GSA\//i.test(userAgent);
+
+    return knownInAppBrowser || embeddedWebKit;
+  });
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalling, setIsInstalling] = useState(false);
@@ -143,8 +167,21 @@ export default function InstallPwaButton() {
           <dialog
             ref={dialogRef}
             className={styles.dialog}
+            role="dialog"
+            aria-modal="true"
             aria-labelledby={`${id}-title`}
             aria-describedby={`${id}-description`}
+            onClick={(event) => {
+              if (event.target !== event.currentTarget) return;
+              const bounds = event.currentTarget.getBoundingClientRect();
+              const clickedOutside =
+                event.clientX < bounds.left ||
+                event.clientX > bounds.right ||
+                event.clientY < bounds.top ||
+                event.clientY > bounds.bottom;
+
+              if (clickedOutside) setShowIosInstructions(false);
+            }}
             onCancel={(event) => {
               event.preventDefault();
               setShowIosInstructions(false);
@@ -161,15 +198,65 @@ export default function InstallPwaButton() {
             <div className={styles.icon}>
               <Smartphone size={28} aria-hidden="true" />
             </div>
-            <h2 id={`${id}-title`}>Loog Burguer na sua tela</h2>
+            <h2 id={`${id}-title`}>
+              {isInAppBrowser ? "Instale pelo Safari" : "Loog Burguer na sua tela"}
+            </h2>
             <p id={`${id}-description`}>
-              Para instalar no iPhone, toque no botão <strong>Compartilhar</strong>{" "}
-              e depois em <strong>Adicionar à Tela de Início.</strong>
+              {isInAppBrowser
+                ? "Abra esta página no Safari para instalar o Loog Burguer."
+                : "No Safari do iPhone ou iPad, siga estes passos para adicionar o aplicativo à sua tela de início."}
             </p>
-            <div className={styles.safariHint}>
-              <Share size={20} aria-hidden="true" />
-              <span>Abra este site no Safari. No iPad, siga os mesmos passos.</span>
-            </div>
+
+            {isInAppBrowser ? (
+              <>
+                <ol className={styles.steps}>
+                  <li>
+                    <div className={styles.step}>
+                      <Ellipsis size={22} aria-hidden="true" />
+                      <span>Toque no menu <strong>⋯</strong> ou em <strong>Compartilhar</strong> do aplicativo em que você está.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div className={styles.step}>
+                      <ExternalLink size={22} aria-hidden="true" />
+                      <span>Procure a opção <strong>Abrir no Safari</strong>. Se ela não aparecer, copie o link e cole na barra de endereços do Safari.</span>
+                    </div>
+                  </li>
+                </ol>
+                <div className={styles.safariHint}>
+                  <Share size={20} aria-hidden="true" />
+                  <span>No Safari, toque em <strong>Baixar aplicativo</strong> para ver os passos de instalação.</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <ol className={styles.steps}>
+                  <li>
+                    <div className={styles.step}>
+                      <Share size={22} aria-hidden="true" />
+                      <span>Toque no botão <strong>Compartilhar</strong>.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div className={styles.step}>
+                      <SquarePlus size={22} aria-hidden="true" />
+                      <span>Escolha <strong>Adicionar à Tela de Início</strong>.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div className={styles.step}>
+                      <Check size={22} aria-hidden="true" />
+                      <span>Confirme tocando em <strong>Adicionar</strong>.</span>
+                    </div>
+                  </li>
+                </ol>
+                <div className={styles.safariHint}>
+                  <Share size={20} aria-hidden="true" />
+                  <span>Procure Compartilhar na barra do Safari. Dependendo da versão e do layout, ele pode ficar dentro do menu <strong>⋯</strong> ou na parte superior da tela.</span>
+                  <ArrowDown className={styles.shareArrow} size={22} aria-hidden="true" />
+                </div>
+              </>
+            )}
             <button
               type="button"
               className={`${styles.installButton} ${styles.confirmButton}`}
