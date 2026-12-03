@@ -1,0 +1,24 @@
+LOOG BURGUER — PACOTE DE LOGO E PWA
+
+Copie para a pasta public do React:
+- icon-192.png
+- icon-512.png
+- icon-maskable-512.png
+- apple-touch-icon.png
+- favicon.ico
+- favicon-16.png
+- favicon-32.png
+- favicon-48.png
+
+Extras:
+- loog-burguer-logo-master-1024.png: logo mestre
+- logo-perfil-1080.png: Instagram, WhatsApp e perfis
+- logo-perfil-512.png: perfil e painel administrativo
+- og-image-1200x630.jpg: prévia ao compartilhar o site
+
+Manifest:
+icons: [
+  { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+  { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+  { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+]

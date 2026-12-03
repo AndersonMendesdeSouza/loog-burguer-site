@@ -10,6 +10,18 @@
   width: 100%;
 }
 
+.installAppContainer {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px clamp(18px, 3.4vw, 64px);
+}
+
+.installAppContainer:empty {
+  display: none;
+}
+
 .containerSec {
   max-width: 1400px;
   margin: 0 auto;

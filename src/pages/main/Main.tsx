@@ -26,6 +26,7 @@ import { useStoreStatus } from "../../hooks/useStoreStatus";
 import { ProductService } from "../../service/product.service";
 import TableIdentifiedMesa from "../../components/TableIdentifiedModal/TableIdentifiedMesa";
 import type { TableSession } from "../../utils/tableSessionStorage";
+import InstallPwaButton from "../../components/InstallPwaButton";
 
 type MainProps = {
   tableSession: TableSession | null;
@@ -154,6 +155,10 @@ export default function Main({ tableSession, tableSessionExpired }: MainProps) {
             searchRef.current?.blur();
           }}
         />
+
+        <div className={styles.installAppContainer}>
+          <InstallPwaButton />
+        </div>
 
         <TableIdentifiedMesa
           session={tableSession}
